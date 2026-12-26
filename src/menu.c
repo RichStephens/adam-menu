@@ -166,6 +166,10 @@ static bool launch(const char *name)
       || !fuji_mount_disk_image(RUN_SLOT, MODE_READ))
     return false;
 
+  // CONFIG can leave D4 off (fujinet-config#421), and EOS lists only drives found at startup
+  fuji_enable_device(RUN_DEV);
+  eos_scan_for_devices();
+
   // Block 1 too, so the loader's unchecked reads start on a drive that answers
   if (!wait_ready(FUJI_DEV, false) || !wait_ready(RUN_DEV, true)
       || !read_block(0, BOOT_BLOCK) || !read_block(1, probe))

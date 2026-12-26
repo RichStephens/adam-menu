@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.0.2] 2026-12-25
+
+- Programs boot when D4 was off at startup: a launch enables D4 and has EOS rescan the bus
+
 ## [1.0.1] 2026-10-30
 
 - Programs boot on real hardware: a launch waits for D4 to report its disk, as EOS does before booting, and retries the boot block reads
